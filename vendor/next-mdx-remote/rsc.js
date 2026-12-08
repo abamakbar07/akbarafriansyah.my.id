@@ -86,7 +86,7 @@ function renderInline(text, footnotes, components, keyPrefix) {
             {
               key: `${keyPrefix}-link-${localIndex}`,
               href,
-              className: 'text-[#c8a2c8] underline decoration-dotted decoration-2 underline-offset-4',
+              ...(/^https?:\/\//.test(href) ? { target: '_blank', rel: 'noreferrer' } : {}),
             },
             renderInline(label, footnotes, components, `${keyPrefix}-link-${localIndex}`)
           )
@@ -120,7 +120,7 @@ function renderInline(text, footnotes, components, keyPrefix) {
         parts.push(
           React.createElement(
             'code',
-            { key: `${keyPrefix}-code-${localIndex}`, className: 'rounded bg-zinc-800 px-1 py-0.5 text-sm text-[#ffd7b5]' },
+            { key: `${keyPrefix}-code-${localIndex}` },
             groups[0]
           )
         );
@@ -189,10 +189,7 @@ function renderBlocks(text, footnotes, components, keyPrefix = 'md') {
     nodes.push(
       React.createElement(
         'blockquote',
-        {
-          key: `${keyPrefix}-bq-${key}`,
-          className: 'border-l-2 border-[#c8a2c8] pl-4 italic text-[#bdbbbb]',
-        },
+        { key: `${keyPrefix}-bq-${key}` },
         inner
       )
     );
@@ -203,11 +200,10 @@ function renderBlocks(text, footnotes, components, keyPrefix = 'md') {
   const flushList = () => {
     if (!listState) return;
     const Tag = listState.type === 'ol' ? 'ol' : 'ul';
-    const className = listState.type === 'ol' ? 'list-decimal space-y-2 pl-6' : 'list-disc space-y-2 pl-6';
     nodes.push(
       React.createElement(
         Tag,
-        { key: `${keyPrefix}-${listState.type}-${key}`, className },
+        { key: `${keyPrefix}-${listState.type}-${key}` },
         listState.items.map((item, index) =>
           React.createElement(
             'li',
@@ -226,7 +222,7 @@ function renderBlocks(text, footnotes, components, keyPrefix = 'md') {
     nodes.push(
       React.createElement(
         'pre',
-        { key: `${keyPrefix}-code-${key}`, className: 'overflow-x-auto rounded-lg bg-zinc-900/80 p-4 text-sm text-zinc-100' },
+        { key: `${keyPrefix}-code-${key}` },
         React.createElement('code', null, codeBlock.lines.join('\n'))
       )
     );
@@ -320,7 +316,7 @@ function renderBlocks(text, footnotes, components, keyPrefix = 'md') {
       flushParagraph();
       flushBlockquote();
       flushList();
-      nodes.push(React.createElement('hr', { key: `${keyPrefix}-hr-${key}`, className: 'my-12 border-[#2f2f2f]' }));
+      nodes.push(React.createElement('hr', { key: `${keyPrefix}-hr-${key}` }));
       key += 1;
       return;
     }

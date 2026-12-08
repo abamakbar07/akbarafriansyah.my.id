@@ -1,35 +1,47 @@
-import type { ReactNode } from 'react';
-import { ReadingProgress } from './reading-progress';
-import { ScrollSpy } from './scroll-spy';
+import type { ReactNode } from 'react'
+
+import { Container } from '@/app/components/container'
+
+import { ReadingProgress } from './reading-progress'
+import { ScrollSpy } from './scroll-spy'
 
 interface LongformLayoutProps {
-  articleId: string;
-  header: ReactNode;
-  children: ReactNode;
-  withScrollSpy?: boolean;
+  articleId: string
+  header: ReactNode
+  children: ReactNode
+  /** Extra content for the sticky side column (above the table of contents). */
+  aside?: ReactNode
+  withScrollSpy?: boolean
+  footer?: ReactNode
 }
 
-export function LongformLayout({ articleId, header, children, withScrollSpy = true }: LongformLayoutProps) {
+export function LongformLayout({ articleId, header, children, aside, withScrollSpy = true, footer }: LongformLayoutProps) {
+  const hasAside = Boolean(aside) || withScrollSpy
+
   return (
-    <div className="relative">
+    <>
       <ReadingProgress targetSelector={`#${articleId}`} />
-      <section className="mx-auto max-w-5xl px-6 py-16">
-        <div className="mb-12 space-y-6">{header}</div>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_220px]">
-          <article
-            id={articleId}
-            data-prose
-            className="prose prose-invert max-w-none text-[#e0dede] prose-headings:text-[#e0dede] prose-a:text-[#c8a2c8] prose-strong:text-[#ffd7b5] prose-blockquote:border-[#c8a2c8]"
-          >
+      <Container>
+        {header}
+        <div className={`grid gap-12 border-t border-ink pt-12 ${hasAside ? 'lg:grid-cols-12' : ''}`}>
+          <article id={articleId} data-prose className={`prose-ledger ${hasAside ? 'lg:col-span-8' : ''}`}>
             {children}
           </article>
-          {withScrollSpy ? (
-            <aside className="hidden lg:block">
-              <ScrollSpy containerSelector={`#${articleId}`} />
+          {hasAside ? (
+            <aside className="lg:col-span-4">
+              <div className="space-y-10 lg:sticky lg:top-24">
+                {aside}
+                {withScrollSpy ? (
+                  <div className="hidden lg:block">
+                    <ScrollSpy containerSelector={`#${articleId}`} />
+                  </div>
+                ) : null}
+              </div>
             </aside>
           ) : null}
         </div>
-      </section>
-    </div>
-  );
+        {footer}
+      </Container>
+    </>
+  )
 }

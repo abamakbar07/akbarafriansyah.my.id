@@ -1,48 +1,45 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    './app/**/*.{js,jsx,ts,tsx,mdx}',
-    './components/**/*.{js,jsx,ts,tsx,mdx}',
-    './content/**/*.{md,mdx}',
-  ],
+  content: ['./app/**/*.{js,jsx,ts,tsx,mdx}', './content/**/*.{md,mdx}', './vendor/next-mdx-remote/**/*.js'],
   theme: {
     extend: {
       colors: {
-        background: 'var(--color-background)',
-        foreground: 'var(--color-foreground)',
-        muted: 'var(--color-muted)',
-        accent: {
-          lavender: 'var(--color-accent-1)',
-          teal: 'var(--color-accent-2)',
-          peach: 'var(--color-accent-3)',
-        },
+        paper: 'rgb(var(--paper) / <alpha-value>)',
+        surface: 'rgb(var(--surface) / <alpha-value>)',
+        ink: 'rgb(var(--ink) / <alpha-value>)',
+        muted: 'rgb(var(--muted) / <alpha-value>)',
+        line: 'rgb(var(--line) / <alpha-value>)',
+        signal: 'rgb(var(--signal) / <alpha-value>)',
+        'signal-ink': 'rgb(var(--signal-ink) / <alpha-value>)',
+        go: 'rgb(var(--go) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-serif)', 'ui-serif', 'Georgia', 'serif'],
-        display: ['var(--font-plus)', 'var(--font-inter)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-body)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'var(--font-body)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       maxWidth: {
-        narrative: '68ch',
+        page: '76rem',
+        measure: '68ch',
       },
-      lineHeight: {
-        narrative: '1.8',
+      letterSpacing: {
+        label: '0.14em',
       },
-      typography: {
-        DEFAULT: {
-          css: {
-            maxWidth: '68ch',
-            color: 'var(--color-foreground)',
-            '--tw-prose-body': 'var(--color-foreground)',
-            '--tw-prose-headings': 'var(--color-foreground)',
-            '--tw-prose-links': 'var(--color-accent-1)',
-            '--tw-prose-bold': 'var(--color-foreground)',
-            '--tw-prose-quotes': 'var(--color-muted)',
-            '--tw-prose-code': 'var(--color-accent-3)',
-          },
+      keyframes: {
+        rise: {
+          '0%': { opacity: '0', transform: 'translateY(14px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
         },
+        blink: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.25' },
+        },
+      },
+      animation: {
+        rise: 'rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both',
+        blink: 'blink 1.6s ease-in-out infinite',
       },
     },
   },
-  plugins: [require('@tailwindcss/typography')],
-};
+  plugins: [],
+}

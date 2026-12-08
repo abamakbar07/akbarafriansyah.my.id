@@ -1,54 +1,44 @@
 import type { Metadata } from 'next'
 
-import { ProjectsFilter } from '@/app/components/projects-filter'
+import { Container } from '@/app/components/container'
+import { ProjectIndex } from '@/app/components/project-index'
 import { getCollection } from '@/lib/mdx'
-import { getAbsoluteUrl, siteConfig } from '@/lib/site'
+import { sortProjects } from '@/lib/projects'
+import { getAbsoluteUrl } from '@/lib/site'
 
-const pageTitle = 'Projects — Logistics & Operations Portfolio'
-const pageDescription = 'A complete portfolio of warehouse operations, data analysis, automation, and side projects.'
+import { PageHeader } from '../components/page-header'
+
+const title = 'Projects'
+const description =
+  'Warehouse operations tooling, data validation, dashboards, and side projects — each with the problem, the build, and the measured impact.'
+const ogImage = getAbsoluteUrl(`/api/og?title=${encodeURIComponent('Projects')}&type=Index`)
 
 export const metadata: Metadata = {
-  title: pageTitle,
-  description: pageDescription,
-  alternates: {
-    canonical: getAbsoluteUrl('/projects'),
-  },
-  openGraph: {
-    url: getAbsoluteUrl('/projects'),
-    siteName: siteConfig.author,
-    title: pageTitle,
-    description: pageDescription,
-    images: [
-      {
-        url: getAbsoluteUrl('/api/og?title=Projects&type=Portfolio'),
-        width: 1200,
-        height: 630,
-        alt: pageTitle,
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: pageTitle,
-    description: pageDescription,
-    creator: siteConfig.twitter,
-    images: [getAbsoluteUrl('/api/og?title=Projects&type=Portfolio')],
-  },
+  title,
+  description,
+  alternates: { canonical: getAbsoluteUrl('/projects') },
+  openGraph: { url: getAbsoluteUrl('/projects'), title, description, images: [ogImage] },
+  twitter: { card: 'summary_large_image', title, description, images: [ogImage] },
 }
 
 export default async function ProjectsPage() {
-  const projects = await getCollection('projects')
+  const projects = sortProjects(await getCollection('projects'))
 
   return (
-    <section className="mx-auto w-full max-w-5xl px-6 py-16">
-      <header className="mb-10 space-y-4">
-        <p className="text-sm uppercase tracking-[0.3em] text-accent-teal">Portfolio</p>
-        <h1 className="text-3xl font-semibold text-foreground sm:text-4xl">Projects with measurable impact</h1>
-        <p className="max-w-3xl text-muted">
-          Explore projects across data analysis, automation, warehouse operations, and strategic side initiatives.
-        </p>
-      </header>
-      <ProjectsFilter projects={projects} />
-    </section>
+    <Container>
+      <PageHeader
+        code="01"
+        label="Projects"
+        title={
+          <>
+            Built for real shifts,
+            <br />
+            <span className="text-muted">not for demos.</span>
+          </>
+        }
+        summary={description}
+      />
+      <ProjectIndex projects={projects} />
+    </Container>
   )
 }

@@ -1,39 +1,46 @@
-import { notFound } from 'next/navigation';
-import { MetadataBadges } from '../components/metadata-badges';
-import { LongformLayout } from '../components/longform-layout';
-import { getSingleton } from '@/lib/mdx';
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 
-export const metadata = {
-  title: 'About — Akbar Afriansyah',
-  description: 'A long-form introduction to Akbar’s philosophy and creative practice.',
-};
+import { getSingleton } from '@/lib/mdx'
+import { getProfile } from '@/lib/profile'
+import { getAbsoluteUrl } from '@/lib/site'
+
+import { LongformLayout } from '../components/longform-layout'
+import { PageHeader, SpecList } from '../components/page-header'
+
+export const metadata: Metadata = {
+  title: 'About',
+  description: 'The long version: from 3PL warehouse operations to automation side projects, and how I like to work.',
+  alternates: { canonical: getAbsoluteUrl('/about') },
+}
 
 export default async function AboutPage() {
-  const entry = await getSingleton('about');
-  if (!entry) {
-    notFound();
-  }
+  const [entry, profile] = await Promise.all([getSingleton('about'), getProfile()])
+  if (!entry) notFound()
 
   return (
     <LongformLayout
       articleId="about-essay"
-      header={
-        <>
-          <div className="space-y-3">
-            <p className="text-sm uppercase tracking-[0.3em] text-[#89a8b2]">About</p>
-            <h1 className="text-4xl font-semibold text-[#e0dede] md:text-5xl">{entry.meta.title}</h1>
-            {entry.meta.summary ? <p className="max-w-2xl text-lg text-[#bdbbbb]">{entry.meta.summary}</p> : null}
-          </div>
-          <MetadataBadges
-            publishedAt={entry.meta.publishedAt}
-            updatedAt={entry.meta.updatedAt}
-            readingTime={entry.meta.readingTime}
-            tags={entry.meta.tags}
+      header={<PageHeader code="03" label="About" title={entry.meta.title} summary={entry.meta.summary} />}
+      aside={
+        <div>
+          <p className="label mb-3">Fact sheet</p>
+          <SpecList
+            items={[
+              { key: 'Name', value: profile.name },
+              { key: 'Based', value: profile.location },
+              { key: 'Born', value: '1998 · Indonesia' },
+              { key: 'Day job', value: `${profile.headline}, DSV` },
+              { key: 'Program', value: 'SDP-11' },
+              { key: 'Languages', value: 'Bahasa Indonesia, English' },
+              { key: 'Type', value: 'INTP' },
+              { key: 'Heading', value: 'Data analyst → data scientist' },
+            ]}
           />
-        </>
+        </div>
       }
     >
       {entry.content}
     </LongformLayout>
-  );
+  )
 }

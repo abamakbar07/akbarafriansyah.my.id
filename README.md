@@ -1,6 +1,22 @@
 # akbarafriansyah.my.id
 
-A minimalist, text-led digital home for Muhamad Akbar Afriansyah. The site is built with Next.js (App Router) and Tailwind CSS, and it renders MDX essays and project write-ups with a focus on clarity and accessibility.
+The personal site of Muhamad Akbar Afriansyah — "warehouse ops by day, code by night". Built with Next.js (App Router) and Tailwind CSS; essays and project case studies are MDX files in `content/`.
+
+## Design
+
+- **Concept:** a shipping manifest / spec sheet — monospaced field labels, ledger-style rows, a barcode, and a single safety-orange signal colour.
+- **Themes:** "Day shift" (light) and "Night shift" (dark). The first visit follows the system setting; the toggle in the header stores the choice in `localStorage` (`shift`). Colour tokens live in `styles/globals.css` as CSS variables and are exposed to Tailwind as `paper`, `surface`, `ink`, `muted`, `line`, `signal`.
+- **Type:** Bricolage Grotesque (display), Instrument Sans (body), JetBrains Mono (labels), loaded with `next/font`.
+- **Navigation:** header links on desktop; on every screen size, `⌘K` / `Ctrl+K` (or the *Menu* button) opens the command palette. `J` / `K` jump between sections on long pages.
+
+## Editing content
+
+| What | Where |
+| --- | --- |
+| Name, role, availability, email, socials, headline metrics, experience, toolkit | `content/profile.json` |
+| Project case studies (`featured: true` sorts them first) | `content/projects/*.mdx` |
+| Essays | `content/essays/*.mdx` |
+| About / Now / Contact note / Quotes | `content/<page>/index.mdx` |
 
 ## Local development
 
@@ -27,15 +43,19 @@ The app exposes `GET /api/profile` as the single profile data endpoint used by s
 
 The endpoint returns JSON from `content/profile.json` (with safe defaults when file content is missing or invalid):
 
-- `name` (`string`) — full name shown on the Virtual ID Card title.
+- `name` (`string`) — full name shown on the profile card.
 - `headline` (`string`) — role text shown in the role/company row.
 - `company` (`string`) — company text paired with the headline.
 - `location` (`string`) — location row on the Virtual ID Card.
 - `bioShort` (`string`) — summary paragraph content.
 - `tagline` (`string`) — highlighted motto on the home page.
 - `socials` (`{ label: string; href: string; icon?: string }[]`) — contact/social links.
-- `highlights` (`string[]`) — expertise tags used by the Virtual ID Card.
+- `highlights` (`string[]`) — short expertise tags.
 - `stats` (`{ label: string; value: string }[]`, optional) — optional profile statistics.
+- `shortName`, `timezone`, `email`, `availability` (`string`) — used by the hero, contact page and footer clock.
+- `metrics` (`{ label: string; value: string }[]`) — the headline numbers strip on the home page.
+- `experience` (`{ role, company, period, points: string[] }[]`) — the track-record section.
+- `toolkit` (`{ title, caption, items: string[] }[]`) — the "Day shift / Night shift" cards.
 
 ### Optional cache-control
 

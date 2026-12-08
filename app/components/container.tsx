@@ -1,5 +1,3 @@
-'use client'
-
 import type { ElementType, HTMLAttributes, ReactNode } from 'react'
 
 type ContainerProps = {
@@ -8,17 +6,9 @@ type ContainerProps = {
   children?: ReactNode
 } & HTMLAttributes<HTMLElement>
 
-export function Container({ as = 'div', className = '', children, ...props }: ContainerProps): JSX.Element {
-  const Component = as as ElementType
-  const composedClassName = [
-    'mx-auto w-full max-w-5xl px-6 sm:px-8',
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ')
-
+export function Container({ as: Component = 'div', className = '', children, ...props }: ContainerProps) {
   return (
-    <Component className={composedClassName} {...props}>
+    <Component className={`mx-auto w-full max-w-page px-5 sm:px-8 ${className}`.trim()} {...props}>
       {children}
     </Component>
   )

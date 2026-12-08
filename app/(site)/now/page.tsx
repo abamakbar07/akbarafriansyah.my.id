@@ -1,40 +1,40 @@
-import { notFound } from 'next/navigation';
-import { MetadataBadges } from '../components/metadata-badges';
-import { LongformLayout } from '../components/longform-layout';
-import { getSingleton } from '@/lib/mdx';
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 
-export const metadata = {
-  title: 'Now — Akbar Afriansyah',
-  description: 'A snapshot of what is currently shaping Akbar’s attention.',
-};
+import { getSingleton } from '@/lib/mdx'
+import { formatDate, getAbsoluteUrl } from '@/lib/site'
+
+import { LongformLayout } from '../components/longform-layout'
+import { PageHeader } from '../components/page-header'
+
+export const metadata: Metadata = {
+  title: 'Now',
+  description: 'What has Akbar’s attention at the moment — at work, after hours, and in between.',
+  alternates: { canonical: getAbsoluteUrl('/now') },
+}
 
 export default async function NowPage() {
-  const entry = await getSingleton('now');
-  if (!entry) {
-    notFound();
-  }
+  const entry = await getSingleton('now')
+  if (!entry) notFound()
+
+  const updated = formatDate(entry.meta.updatedAt ?? entry.meta.publishedAt, 'long')
 
   return (
     <LongformLayout
       articleId="now-notes"
-      header={
-        <>
-          <div className="space-y-3">
-            <p className="text-sm uppercase tracking-[0.3em] text-[#89a8b2]">Now</p>
-            <h1 className="text-4xl font-semibold text-[#e0dede]">What I’m focused on</h1>
-            {entry.meta.summary ? <p className="max-w-2xl text-lg text-[#bdbbbb]">{entry.meta.summary}</p> : null}
-          </div>
-          <MetadataBadges
-            publishedAt={entry.meta.publishedAt}
-            updatedAt={entry.meta.updatedAt}
-            readingTime={entry.meta.readingTime}
-            tags={entry.meta.tags}
-          />
-        </>
-      }
       withScrollSpy={false}
+      header={
+        <PageHeader code="04" label="Now" title="Currently on the floor." summary={entry.meta.summary}>
+          {updated ? (
+            <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-muted">
+              <span aria-hidden className="h-2 w-2 animate-blink rounded-full bg-signal" />
+              Last updated {updated}
+            </p>
+          ) : null}
+        </PageHeader>
+      }
     >
       {entry.content}
     </LongformLayout>
-  );
+  )
 }

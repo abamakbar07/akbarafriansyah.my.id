@@ -81,7 +81,7 @@ He learns best by **reading, experimenting, and shipping projects** rather than 
 ## 🏡 Website Sections
 
 ### 🏠 Home  
-Personal introduction, current roles, and featured project banners.  
+"Warehouse ops by day. Code by night." hero with a shipping-label profile card, headline metrics, selected projects, Day/Night shift toolkit, track record, latest writing, and a hiring CTA.  
 
 ### 🙋‍♂️ About  
 Detailed story of Akbar’s journey — from warehouse operations to full-stack developer and data enthusiast.  
@@ -94,10 +94,10 @@ Thoughts on technology, logistics, philosophy, and personal growth.
 
 ### 📬 Contact  
 Direct links for connection:  
-- **Email:** muhamad.afriansyah@dsv.com  
-- **LinkedIn:** [linkedin.com/in/muhamadakbarafriansyah](https://linkedin.com/in/muhamadakbarafriansyah)  
-- **GitHub:** [github.com/muhamadakbarafriansyah](https://github.com/muhamadakbarafriansyah)  
-- **WhatsApp:** +62 819 2472 888  
+- **Email:** hai@akbarafriansyah.my.id  
+- **LinkedIn:** [linkedin.com/in/akbarafriansyah](https://www.linkedin.com/in/akbarafriansyah)  
+- **GitHub:** [github.com/abamakbar07](https://github.com/abamakbar07)  
+(The canonical list lives in `content/profile.json`.)  
 
 ---
 

@@ -1,9 +1,13 @@
 {
   "name": "Muhamad Akbar Afriansyah",
+  "shortName": "Akbar",
   "headline": "Warehouse Admin & SAP Specialist",
   "company": "PT DSV Solutions Indonesia",
   "location": "Jakarta, Indonesia",
-  "bioShort": "I build calm logistics workflows with SAP discipline, automation, and clear documentation.",
+  "timezone": "Asia/Jakarta",
+  "email": "hai@akbarafriansyah.my.id",
+  "availability": "Open to Lead / Assistant Manager roles in warehouse & inventory operations",
+  "bioShort": "I keep inventory honest across SAP and the warehouse floor — and write the code that makes it less manual.",
   "tagline": "Automate what feels repetitive. Simplify what feels complex.",
   "socials": [
     {
@@ -35,6 +39,80 @@
     {
       "label": "Focus",
       "value": "Data Analyst → Data Scientist"
+    }
+  ],
+  "metrics": [
+    {
+      "value": "3h → 20m",
+      "label": "Daily report QA time after Python/VBA validation tooling"
+    },
+    {
+      "value": "−65%",
+      "label": "Stock-take reconciliation cycle with StockFlow"
+    },
+    {
+      "value": "3+ yrs",
+      "label": "Running SAP MM/WMS flows in 3PL telecom logistics"
+    },
+    {
+      "value": "SDP-11",
+      "label": "Selected for DSV's Supervisor Development Program"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Supervisor Development Program (SDP-11)",
+      "company": "PT DSV Solutions Indonesia",
+      "period": "2025 — Present",
+      "points": [
+        "Selected as high-potential talent for the supervisor leadership track",
+        "Driving initiatives for reporting automation and process discipline"
+      ]
+    },
+    {
+      "role": "Warehouse Admin & SAP Specialist",
+      "company": "PT DSV Solutions Indonesia · Ericsson projects",
+      "period": "2022 — Present",
+      "points": [
+        "Run SAP MM/WMS flows (GR, GI, OBD, 311 MIGO) for Ericsson EID, IoH and PDU",
+        "Coordinate nationwide Stock Take Operations across multiple sites",
+        "Reconcile SAP MB52 against WMS and automate the reporting around it"
+      ]
+    },
+    {
+      "role": "Computer Systems Networking & Telecommunications",
+      "company": "Academic foundation",
+      "period": "2019 — 2021",
+      "points": [
+        "Built a base in systems logic and telecommunications",
+        "Carried that systems thinking into day-to-day logistics operations"
+      ]
+    }
+  ],
+  "toolkit": [
+    {
+      "title": "Day shift",
+      "caption": "Warehouse & inventory",
+      "items": [
+        "SAP MM / WMS",
+        "Stock Take Operations",
+        "MB52 ↔ WMS reconciliation",
+        "SOP design",
+        "Root cause analysis",
+        "Cross-site coordination"
+      ]
+    },
+    {
+      "title": "Night shift",
+      "caption": "Code & data",
+      "items": [
+        "Python · Pandas",
+        "Excel VBA",
+        "Next.js · React",
+        "Supabase · PostgreSQL",
+        "Tailwind CSS",
+        "Vercel · GitHub Actions"
+      ]
     }
   ]
 }

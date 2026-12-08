@@ -25,7 +25,7 @@ export function Footnote({ index, label, children }: FootnoteProps) {
         aria-controls={contentId}
         onClick={() => setOpen((value) => !value)}
         onBlur={() => setOpen(false)}
-        className="mx-1 rounded-full bg-[#2a2a2a] px-2 py-1 text-xs font-medium text-[#c8a2c8] transition hover:bg-[#343434] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-peach focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="mx-0.5 rounded-full bg-signal/15 px-1.5 py-0.5 font-mono text-[0.7rem] font-medium text-signal-ink transition hover:bg-signal/25"
       >
         <sup>{displayLabel}</sup>
       </button>
@@ -37,7 +37,7 @@ export function Footnote({ index, label, children }: FootnoteProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={shouldReduceMotion ? { opacity: 0, y: 0 } : { opacity: 0, y: 4 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
-            className="absolute left-1/2 z-20 mt-6 w-56 -translate-x-1/2 rounded-lg border border-[#3a3a3a] bg-[#1f1f1f] p-3 text-left text-xs text-[#e0dede] shadow-xl"
+            className="absolute left-1/2 z-20 mt-6 w-64 -translate-x-1/2 rounded-lg border border-line bg-surface p-3 text-left text-xs leading-relaxed text-ink shadow-xl"
           >
             {children}
           </motion.span>
