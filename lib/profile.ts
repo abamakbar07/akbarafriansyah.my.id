@@ -11,16 +11,12 @@ export type ProfileLink = {
 export type Profile = {
   name: string
   headline: string
-  company: string
-  location: string
   links: ProfileLink[]
 }
 
 const DEFAULT_PROFILE: Profile = {
   name: 'Muhamad Akbar Afriansyah',
   headline: 'Warehouse Admin & SAP Specialist',
-  company: 'PT DSV Solutions Indonesia',
-  location: 'Jakarta, Indonesia',
   links: [],
 }
 
@@ -50,8 +46,6 @@ export const getProfile = cache(async (): Promise<Profile> => {
     return {
       name: asString(data.name, DEFAULT_PROFILE.name),
       headline: asString(data.headline, DEFAULT_PROFILE.headline),
-      company: asString(data.company, DEFAULT_PROFILE.company),
-      location: asString(data.location, DEFAULT_PROFILE.location),
       links: asLinks(data.links),
     }
   } catch (error) {

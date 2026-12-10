@@ -20,7 +20,7 @@ export const viewport: Viewport = {
 export async function generateMetadata(): Promise<Metadata> {
   const profile = await getProfile()
   const title = `${profile.name} — ${profile.headline}`
-  const description = `${profile.headline} at ${profile.company}, based in ${profile.location}.`
+  const description = profile.headline
 
   return {
     metadataBase: new URL(siteConfig.url),

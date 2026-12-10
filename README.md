@@ -9,8 +9,7 @@ Everything on the page comes from `content/profile.json`:
 | Field | Shown as |
 | --- | --- |
 | `name` | Page heading |
-| `headline`, `company` | Title lines under the name |
-| `location` | Small footer line |
+| `headline` | Title under the name |
 | `links` (`{ label, href, display }[]`) | The link list, in order. `display` is the text on the right; leave it out to show the URL. |
 
 To add or remove a link, edit the `links` array. No code changes are needed.

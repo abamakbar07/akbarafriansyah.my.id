@@ -16,11 +16,7 @@ export default async function Home() {
       <div className="mx-auto w-full max-w-md px-6 py-24">
         <header className="fade-in">
           <h1 className="text-[1.75rem] font-semibold leading-tight tracking-[-0.02em] sm:text-3xl">{profile.name}</h1>
-          <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">
-            {profile.headline}
-            <br />
-            {profile.company}
-          </p>
+          <p className="mt-2 text-[0.95rem] text-muted">{profile.headline}</p>
         </header>
 
         <nav aria-label="Links" className="fade-in mt-14" style={{ animationDelay: '120ms' }}>
@@ -47,10 +43,6 @@ export default async function Home() {
             })}
           </ul>
         </nav>
-
-        <footer className="fade-in mt-14 text-xs text-muted" style={{ animationDelay: '240ms' }}>
-          {profile.location}
-        </footer>
       </div>
     </main>
   )

@@ -28,7 +28,7 @@ export default async function OpengraphImage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           <div style={{ display: 'flex', fontSize: 72, fontWeight: 700, letterSpacing: -2 }}>{profile.name}</div>
           <div style={{ display: 'flex', fontSize: 34, color: '#71717a' }}>
-            {`${profile.headline} / ${profile.company}`}
+            {profile.headline}
           </div>
         </div>
         <div style={{ display: 'flex', fontSize: 26, color: '#71717a', borderTop: '2px solid #e4e4e7', paddingTop: 28 }}>
