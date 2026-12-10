@@ -2,6 +2,8 @@
 
 A single-page personal site for Muhamad Akbar Afriansyah: name, title, and links. Built with Next.js (App Router) and Tailwind CSS. Light and dark mode follow the visitor's system setting.
 
+The name animates in letter by letter (letters hop when hovered), and a kinetic-typography background of oversized words slides past in rows. All motion is pure CSS and stops for visitors who prefer reduced motion.
+
 ## Editing
 
 Everything on the page comes from `content/profile.json`:
@@ -9,7 +11,8 @@ Everything on the page comes from `content/profile.json`:
 | Field | Shown as |
 | --- | --- |
 | `name` | Page heading |
-| `headline` | Title under the name |
+| `headline` | Title under the name (an `&` is shown in the accent colour) |
+| `keywords` | Words used in the moving typography background |
 | `links` (`{ label, href, display }[]`) | The link list, in order. `display` is the text on the right; leave it out to show the URL. |
 
 To add or remove a link, edit the `links` array. No code changes are needed.

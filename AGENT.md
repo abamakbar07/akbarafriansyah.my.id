@@ -80,7 +80,7 @@ He learns best by **reading, experimenting, and shipping projects** rather than 
 
 ## 🏡 Website
 
-The site is a single, minimal page: name, title (Warehouse Admin & SAP Specialist), and links to LinkedIn, X, GitHub and email. All of it is edited in `content/profile.json`.
+The site is a single, minimal page: name with a letter-by-letter animation, title (Developer & Warehouse Operations Lead), a kinetic-typography background, and links to LinkedIn, X, GitHub and email. All of it is edited in `content/profile.json`.
 
 ---
 

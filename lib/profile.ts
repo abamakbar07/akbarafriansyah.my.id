@@ -11,12 +11,15 @@ export type ProfileLink = {
 export type Profile = {
   name: string
   headline: string
+  /** Words for the kinetic-typography background. */
+  keywords: string[]
   links: ProfileLink[]
 }
 
 const DEFAULT_PROFILE: Profile = {
   name: 'Muhamad Akbar Afriansyah',
-  headline: 'Warehouse Admin & SAP Specialist',
+  headline: 'Developer & Warehouse Operations Lead',
+  keywords: ['Developer', 'Warehouse', 'Operations', 'Lead'],
   links: [],
 }
 
@@ -46,6 +49,9 @@ export const getProfile = cache(async (): Promise<Profile> => {
     return {
       name: asString(data.name, DEFAULT_PROFILE.name),
       headline: asString(data.headline, DEFAULT_PROFILE.headline),
+      keywords: Array.isArray(data.keywords)
+        ? data.keywords.filter((word): word is string => typeof word === 'string' && word.trim() !== '')
+        : DEFAULT_PROFILE.keywords,
       links: asLinks(data.links),
     }
   } catch (error) {
