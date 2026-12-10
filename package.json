@@ -8,12 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
-    "cmdk": "file:vendor/cmdk",
-    "framer-motion": "^11.0.5",
-    "gray-matter": "file:vendor/gray-matter",
-    "lucide-react": "^0.360.0",
     "next": "^16.1.6",
-    "next-mdx-remote": "file:vendor/next-mdx-remote",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
   },
