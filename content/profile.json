@@ -1,40 +1,44 @@
 {
   "name": "Muhamad Akbar Afriansyah",
-  "headline": "Warehouse Admin & SAP Specialist",
-  "company": "PT DSV Solutions Indonesia",
-  "location": "Jakarta, Indonesia",
-  "bioShort": "I build calm logistics workflows with SAP discipline, automation, and clear documentation.",
-  "tagline": "Automate what feels repetitive. Simplify what feels complex.",
-  "socials": [
-    {
-      "label": "GitHub",
-      "href": "https://github.com/abamakbar07",
-      "icon": "github"
-    },
+  "headline": "Developer & Warehouse Operations Lead",
+  "keywords": [
+    "Developer",
+    "Warehouse",
+    "Operations",
+    "Lead",
+    "SAP MM",
+    "Next.js",
+    "Python",
+    "Inventory",
+    "Stock Take",
+    "Automation",
+    "React",
+    "Logistics",
+    "WMS",
+    "Supabase",
+    "Data",
+    "VBA"
+  ],
+  "links": [
     {
       "label": "LinkedIn",
       "href": "https://www.linkedin.com/in/akbarafriansyah",
-      "icon": "linkedin"
+      "display": "in/akbarafriansyah"
+    },
+    {
+      "label": "X",
+      "href": "https://x.com/abam_afriansyah",
+      "display": "@abam_afriansyah"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/abamakbar07",
+      "display": "abamakbar07"
     },
     {
       "label": "Email",
       "href": "mailto:hai@akbarafriansyah.my.id",
-      "icon": "mail"
-    }
-  ],
-  "highlights": [
-    "Supervisor Development Program cohort 11",
-    "Ericsson telecom operations",
-    "SAP MM/WMS + Python/VBA automation"
-  ],
-  "stats": [
-    {
-      "label": "Experience",
-      "value": "3+ years in 3PL logistics"
-    },
-    {
-      "label": "Focus",
-      "value": "Data Analyst → Data Scientist"
+      "display": "hai@akbarafriansyah.my.id"
     }
   ]
 }

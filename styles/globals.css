@@ -1,71 +1,157 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@400;600&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
-  --color-background: #1e1e1e;
-  --color-foreground: #e0dede;
-  --color-muted: #d0cdcd;
-  --color-accent-1: #c8a2c8;
-  --color-accent-2: #89a8b2;
-  --color-accent-3: #ffd7b5;
-
-  --font-plus: 'Plus Jakarta Sans';
-  --font-inter: 'Inter';
-  --font-source-serif: 'Source Serif 4';
-
-  --font-sans: var(--font-plus), var(--font-inter), 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system,
-    BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-serif: var(--font-source-serif), 'Source Serif Pro', 'Geist Serif', ui-serif, Georgia, serif;
-
-  --measure-narrative: 68ch;
-  --leading-narrative: 1.8;
+  color-scheme: light dark;
+  --paper: 250 250 249;
+  --ink: 24 24 27;
+  --muted: 100 100 110;
+  --line: 228 228 231;
+  --accent: 255 79 0;
 }
 
-html {
-  font-family: var(--font-sans);
-  background-color: var(--color-background);
-  color: var(--color-foreground);
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: 10 10 10;
+    --ink: 244 244 245;
+    --muted: 161 161 170;
+    --line: 39 39 42;
+    --accent: 255 112 51;
+  }
 }
 
 @layer base {
-  body {
-    @apply min-h-screen bg-background text-foreground antialiased;
+  html {
+    @apply bg-paper font-sans text-ink antialiased;
   }
 
-  p {
-    line-height: var(--leading-narrative);
+  ::selection {
+    @apply bg-accent text-black;
   }
 
-  a {
-    @apply transition-colors duration-200 ease-out text-accent-lavender hover:text-accent-peach;
+  :focus-visible {
+    @apply rounded-sm outline outline-2 outline-offset-4 outline-accent;
   }
 }
 
-.virtual-card-inner {
-  position: relative;
-  transform-style: preserve-3d;
-  transition: transform 0.6s ease;
+/* ── Name: letters rise into place one by one, and hop on hover ── */
+.letter {
+  display: inline-block;
+  animation: letter-in 0.8s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
 }
 
-.virtual-card-inner.is-flipped {
-  transform: rotateY(180deg);
+.letter > span {
+  display: inline-block;
+  transition:
+    transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1),
+    color 0.2s ease;
 }
 
-.virtual-card-face {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+.letter:hover > span {
+  transform: translateY(-0.12em) rotate(-4deg);
+  color: rgb(var(--accent));
 }
 
-.virtual-card-back {
-  position: absolute;
-  inset: 0;
-  transform: rotateY(180deg);
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.55em) rotate(10deg) scale(0.9);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
 }
 
-.virtual-card-scene {
-  perspective: 1200px;
+.rise-in {
+  animation: rise-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Kinetic typography background ── */
+.kinetic-stage {
+  animation: stage-in 1.6s ease-out 0.2s both;
+  /* Fade the words out behind the content so text stays readable. */
+  mask-image: radial-gradient(ellipse 70% 60% at 40% 50%, rgba(0, 0, 0, 0.25), black 85%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 40% 50%, rgba(0, 0, 0, 0.25), black 85%);
+}
+
+@keyframes stage-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.kinetic-tilt {
+  transform: rotate(-8deg) scale(1.35);
+  transform-origin: center;
+}
+
+.kinetic-row {
+  overflow: hidden;
+}
+
+.kinetic-track {
+  display: flex;
+  width: max-content;
+  animation: kinetic-slide linear infinite;
+  will-change: transform;
+}
+
+.kinetic-track[data-reverse] {
+  animation-direction: reverse;
+}
+
+@keyframes kinetic-slide {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.kinetic-word {
+  padding-right: 0.35em;
+  font-size: clamp(3.75rem, 11vw, 10rem);
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.kinetic-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgb(var(--ink) / 0.11);
+}
+
+.kinetic-fill {
+  color: rgb(var(--ink) / 0.05);
+}
+
+.kinetic-accent {
+  color: rgb(var(--accent) / 0.13);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter,
+  .rise-in,
+  .kinetic-stage,
+  .kinetic-track {
+    animation: none;
+  }
 }

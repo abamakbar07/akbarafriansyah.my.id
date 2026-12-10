@@ -78,26 +78,9 @@ He learns best by **reading, experimenting, and shipping projects** rather than 
 
 ---
 
-## 🏡 Website Sections
+## 🏡 Website
 
-### 🏠 Home  
-Personal introduction, current roles, and featured project banners.  
-
-### 🙋‍♂️ About  
-Detailed story of Akbar’s journey — from warehouse operations to full-stack developer and data enthusiast.  
-
-### 🧑‍💻 Projects  
-Portfolio of ongoing and completed projects with tech stacks and live demos.  
-
-### 🧠 Essay  
-Thoughts on technology, logistics, philosophy, and personal growth.  
-
-### 📬 Contact  
-Direct links for connection:  
-- **Email:** muhamad.afriansyah@dsv.com  
-- **LinkedIn:** [linkedin.com/in/muhamadakbarafriansyah](https://linkedin.com/in/muhamadakbarafriansyah)  
-- **GitHub:** [github.com/muhamadakbarafriansyah](https://github.com/muhamadakbarafriansyah)  
-- **WhatsApp:** +62 819 2472 888  
+The site is a single, minimal page: name with a letter-by-letter animation, title (Developer & Warehouse Operations Lead), a kinetic-typography background, and links to LinkedIn, X, GitHub and email. All of it is edited in `content/profile.json`.
 
 ---
 

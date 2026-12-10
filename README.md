@@ -1,6 +1,21 @@
 # akbarafriansyah.my.id
 
-A minimalist, text-led digital home for Muhamad Akbar Afriansyah. The site is built with Next.js (App Router) and Tailwind CSS, and it renders MDX essays and project write-ups with a focus on clarity and accessibility.
+A single-page personal site for Muhamad Akbar Afriansyah: name, title, and links. Built with Next.js (App Router) and Tailwind CSS. Light and dark mode follow the visitor's system setting.
+
+The name animates in letter by letter (letters hop when hovered), and a kinetic-typography background of oversized words slides past in rows. All motion is pure CSS and stops for visitors who prefer reduced motion.
+
+## Editing
+
+Everything on the page comes from `content/profile.json`:
+
+| Field | Shown as |
+| --- | --- |
+| `name` | Page heading |
+| `headline` | Title under the name (an `&` is shown in the accent colour) |
+| `keywords` | Words used in the moving typography background |
+| `links` (`{ label, href, display }[]`) | The link list, in order. `display` is the text on the right; leave it out to show the URL. |
+
+To add or remove a link, edit the `links` array. No code changes are needed.
 
 ## Local development
 
@@ -9,59 +24,22 @@ pnpm install
 pnpm dev
 ```
 
-### Environment variables
-
-The application reads a single environment variable that should be configured in both local and hosted environments:
-
 | Variable | Purpose | Default |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Absolute URL used for metadata, social previews, and sitemap generation. | `https://akbarafriansyah.my.id` |
+| `NEXT_PUBLIC_SITE_URL` | Absolute URL used for metadata, the share image and the sitemap. | `https://akbarafriansyah.my.id` |
 
-> Tip: when running locally you can set `NEXT_PUBLIC_SITE_URL=http://localhost:3000` to preview fully-qualified URLs in metadata.
+## Routes
 
-## Profile API endpoint
+- `/`: the page.
+- `/opengraph-image`, `/twitter-image`: generated share image (name and title).
+- `/api/profile`: the profile JSON, for external consumers. It supports `?cache=no-store` or `?cache=public&maxAge=300`.
+- `/sitemap.xml`, `/robots.txt`.
+- The old section URLs (`/about`, `/projects/*`, `/essays/*`, `/now`, `/contact`, `/quotes`) redirect to `/` (see `next.config.js`).
 
-The app exposes `GET /api/profile` as the single profile data endpoint used by server-rendered UI and external consumers.
+## Analytics
 
-### Response shape
+Plausible is loaded lazily and only when the browser's "Do Not Track" setting is off.
 
-The endpoint returns JSON from `content/profile.json` (with safe defaults when file content is missing or invalid):
+## Deployment
 
-- `name` (`string`) — full name shown on the Virtual ID Card title.
-- `headline` (`string`) — role text shown in the role/company row.
-- `company` (`string`) — company text paired with the headline.
-- `location` (`string`) — location row on the Virtual ID Card.
-- `bioShort` (`string`) — summary paragraph content.
-- `tagline` (`string`) — highlighted motto on the home page.
-- `socials` (`{ label: string; href: string; icon?: string }[]`) — contact/social links.
-- `highlights` (`string[]`) — expertise tags used by the Virtual ID Card.
-- `stats` (`{ label: string; value: string }[]`, optional) — optional profile statistics.
-
-### Optional cache-control
-
-`GET /api/profile` supports optional cache-control tuning through query parameters:
-
-- `?cache=no-store` → sets `Cache-Control: no-store`
-- `?cache=public&maxAge=300` → sets a public cache header with `max-age`, `s-maxage`, and `stale-while-revalidate`
-
-## Production build
-
-```bash
-pnpm build
-```
-
-The command above runs the Next.js production build and validates MDX rendering, sitemap generation, and Open Graph image routes.
-
-## Analytics & privacy
-
-Plausible Analytics is loaded lazily via an inline loader that honours the browser’s “Do Not Track” preference. The tracker is only injected if DNT is not enabled, ensuring consent-friendly measurement without additional cookies.
-
-## Deployment workflow
-
-1. Create a new Vercel project and select “Import Git Repository”.
-2. Point the project to this repository and keep the default build command (`pnpm build`) and output directory (`.vercel/output` handled automatically by Next.js).
-3. Add the `NEXT_PUBLIC_SITE_URL` environment variable in the Vercel project settings for all environments (e.g., `https://akbarafriansyah.my.id`).
-4. Trigger a production deployment by pushing to the `main` branch. Vercel will install dependencies with `pnpm`, build the Next.js app, and run the Edge OG image route automatically.
-5. Once the build succeeds, connect the custom domain `akbarafriansyah.my.id` (or `akbarafriansyah.me`) from the Vercel dashboard and verify DNS settings. Vercel issues the TLS certificate automatically.
-
-After DNS propagation completes you can verify the deployment by loading the site over HTTPS, confirming that page metadata resolves correctly, and that `/sitemap.xml`, `/robots.txt`, and `/api/og` respond as expected.
+Deployed on Vercel from `main` with the default build command (`pnpm build`). Set `NEXT_PUBLIC_SITE_URL` for all environments.

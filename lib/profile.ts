@@ -1,116 +1,61 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
+import { cache } from 'react'
 
-export type ProfileSocial = {
+export type ProfileLink = {
   label: string
   href: string
-  icon?: string
-}
-
-export type ProfileStat = {
-  label: string
-  value: string
+  display: string
 }
 
 export type Profile = {
   name: string
   headline: string
-  company: string
-  location: string
-  bioShort: string
-  tagline: string
-  socials: ProfileSocial[]
-  highlights: string[]
-  stats?: ProfileStat[]
+  /** Words for the kinetic-typography background. */
+  keywords: string[]
+  links: ProfileLink[]
 }
 
 const DEFAULT_PROFILE: Profile = {
   name: 'Muhamad Akbar Afriansyah',
-  headline: 'Warehouse Admin & SAP Specialist',
-  company: 'PT DSV Solutions Indonesia',
-  location: 'Jakarta, Indonesia',
-  bioShort: 'I build calm logistics workflows with SAP discipline, automation, and clear documentation.',
-  tagline: 'Automate what feels repetitive. Simplify what feels complex.',
-  socials: [],
-  highlights: [],
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null
+  headline: 'Developer & Warehouse Operations Lead',
+  keywords: ['Developer', 'Warehouse', 'Operations', 'Lead'],
+  links: [],
 }
 
 function asString(value: unknown, fallback = ''): string {
-  return typeof value === 'string' ? value : fallback
+  return typeof value === 'string' && value.trim() ? value.trim() : fallback
 }
 
-function asSocials(value: unknown): ProfileSocial[] {
+function asLinks(value: unknown): ProfileLink[] {
   if (!Array.isArray(value)) return []
-
   return value
-    .filter((item): item is Record<string, unknown> => isRecord(item))
-    .map((item) => ({
-      label: asString(item.label).trim(),
-      href: asString(item.href).trim(),
-      icon: asString(item.icon).trim() || undefined,
-    }))
-    .filter((social) => social.label.length > 0 && social.href.length > 0)
+    .filter((item): item is Record<string, unknown> => typeof item === 'object' && item !== null)
+    .map((item) => {
+      const href = asString(item.href)
+      return {
+        label: asString(item.label),
+        href,
+        display: asString(item.display, href.replace(/^mailto:/, '').replace(/^https?:\/\/(www\.)?/, '')),
+      }
+    })
+    .filter((link) => link.label && link.href)
 }
 
-function asHighlights(value: unknown): string[] {
-  if (!Array.isArray(value)) return []
-  return value.filter((item): item is string => typeof item === 'string').map((item) => item.trim()).filter(Boolean)
-}
-
-function asStats(value: unknown): ProfileStat[] | undefined {
-  if (!Array.isArray(value)) return undefined
-
-  const stats = value
-    .filter((item): item is Record<string, unknown> => isRecord(item))
-    .map((item) => ({
-      label: asString(item.label).trim(),
-      value: asString(item.value).trim(),
-    }))
-    .filter((stat) => stat.label.length > 0 && stat.value.length > 0)
-
-  return stats.length > 0 ? stats : undefined
-}
-
-function normalizeProfile(value: unknown): Profile {
-  if (!isRecord(value)) {
-    console.warn('[profile] Expected profile JSON to be an object. Falling back to defaults.')
-    return DEFAULT_PROFILE
-  }
-
-  return {
-    name: asString(value.name, DEFAULT_PROFILE.name),
-    headline: asString(value.headline, DEFAULT_PROFILE.headline),
-    company: asString(value.company, DEFAULT_PROFILE.company),
-    location: asString(value.location, DEFAULT_PROFILE.location),
-    bioShort: asString(value.bioShort, DEFAULT_PROFILE.bioShort),
-    tagline: asString(value.tagline, DEFAULT_PROFILE.tagline),
-    socials: asSocials(value.socials),
-    highlights: asHighlights(value.highlights),
-    stats: asStats(value.stats),
-  }
-}
-
-function parseProfileJson(source: string): unknown {
+export const getProfile = cache(async (): Promise<Profile> => {
   try {
-    return JSON.parse(source)
-  } catch (error) {
-    console.warn('[profile] Invalid JSON in content/profile.json. Falling back to defaults.', error)
-    return DEFAULT_PROFILE
-  }
-}
-
-export async function getProfile(): Promise<Profile> {
-  const filePath = path.join(process.cwd(), 'content', 'profile.json')
-
-  try {
-    const source = await readFile(filePath, 'utf8')
-    return normalizeProfile(parseProfileJson(source))
+    const source = await readFile(path.join(process.cwd(), 'content', 'profile.json'), 'utf8')
+    const data = JSON.parse(source) as Record<string, unknown>
+    return {
+      name: asString(data.name, DEFAULT_PROFILE.name),
+      headline: asString(data.headline, DEFAULT_PROFILE.headline),
+      keywords: Array.isArray(data.keywords)
+        ? data.keywords.filter((word): word is string => typeof word === 'string' && word.trim() !== '')
+        : DEFAULT_PROFILE.keywords,
+      links: asLinks(data.links),
+    }
   } catch (error) {
     console.warn('[profile] Unable to read content/profile.json. Falling back to defaults.', error)
     return DEFAULT_PROFILE
   }
-}
+})

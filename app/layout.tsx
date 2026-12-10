@@ -1,63 +1,43 @@
 import '../styles/globals.css'
 
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import Script from 'next/script'
+import { Inter } from 'next/font/google'
 
 import { getProfile } from '@/lib/profile'
 import { siteConfig } from '@/lib/site'
 
-import { CommandPaletteProvider } from './components/command-palette'
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' })
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fafaf9' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0a0a' },
+  ],
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const profile = await getProfile()
-  const name = profile.name || 'Muhamad Akbar Afriansyah'
+  const title = `${profile.name} — ${profile.headline}`
+  const description = profile.headline
 
   return {
     metadataBase: new URL(siteConfig.url),
-    title: {
-      default: siteConfig.tagline,
-      template: `%s — ${name}`,
-    },
-    description: siteConfig.description,
-    keywords: ['Akbar Afriansyah', 'Muhamad Akbar Afriansyah', 'product design', 'essays', 'projects', 'portfolio'],
-    authors: [{ name, url: siteConfig.url }],
-    creator: name,
-    publisher: name,
-    alternates: {
-      canonical: '/',
-    },
-    openGraph: {
-      type: 'website',
-      locale: 'en_US',
-      url: siteConfig.url,
-      siteName: name,
-      title: siteConfig.tagline,
-      description: siteConfig.description,
-      images: [
-        {
-          url: `${siteConfig.url}/api/og`,
-          width: 1200,
-          height: 630,
-          alt: siteConfig.tagline,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: siteConfig.tagline,
-      description: siteConfig.description,
-      creator: siteConfig.twitter,
-      images: [`${siteConfig.url}/api/og`],
-    },
+    title,
+    description,
+    authors: [{ name: profile.name, url: siteConfig.url }],
+    alternates: { canonical: '/' },
+    openGraph: { type: 'profile', url: '/', siteName: profile.name, title, description },
+    twitter: { card: 'summary_large_image', title, description },
   }
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <body className="bg-background font-sans text-foreground antialiased">
-        <CommandPaletteProvider>{children}</CommandPaletteProvider>
+    <html lang="en" className={inter.variable}>
+      <body>
+        {children}
         <Script id="plausible-loader" strategy="lazyOnload">
           {`
             if (typeof navigator === 'undefined' || navigator.doNotTrack !== '1') {
