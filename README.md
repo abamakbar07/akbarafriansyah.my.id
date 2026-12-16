@@ -4,6 +4,21 @@ A single-page personal site for Muhamad Akbar Afriansyah: name, title, and links
 
 The name animates in letter by letter (letters hop when hovered), and a kinetic-typography background of oversized words slides past in rows. All motion is pure CSS and stops for visitors who prefer reduced motion.
 
+### Easter eggs
+
+Visitors can click the letters of the name, or just type, to spell hidden words. Each word triggers something:
+
+| Word | What happens |
+| --- | --- |
+| `HAI` | A 👋 shower, and the email link lights up |
+| `DARK` / `DAY` | Switches the page to dark or light for this visit |
+| `AKBAR` | The name does a wave, with confetti |
+| `RFID` | A scanner beam sweeps the page: "1 × Akbar scanned, in stock" |
+| `BASH` | Opens a small fake terminal (`help`, `whoami`, `ls skills`, `sudo hire akbar`…) |
+| `MAKAN` | It rains Indonesian food |
+
+Finding all seven gives a final celebration. The *hidden words* button (bottom right) shows hints, and progress is saved in `localStorage`. The word list and hints are in `lib/easter-eggs.ts`, and the effects are in `app/components/name-game.tsx`. Every letter of a new word must appear in the name, and there is no E, O, T or P.
+
 ## Editing
 
 Everything on the page comes from `content/profile.json`:
