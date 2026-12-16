@@ -1,7 +1,9 @@
 import { getProfile } from '@/lib/profile'
 
-import { AnimatedName, nameDuration } from './components/animated-name'
+import { nameDuration } from '@/lib/name'
+
 import { KineticBackground } from './components/kinetic-background'
+import { NameGame } from './components/name-game'
 
 function ArrowIcon() {
   return (
@@ -35,7 +37,7 @@ export default async function Home() {
       <KineticBackground words={profile.keywords} />
       <main className="flex min-h-[100svh] items-center">
         <div className="mx-auto w-full max-w-3xl px-6 py-20 sm:px-10">
-          <AnimatedName name={profile.name} />
+          <NameGame name={profile.name} headline={profile.headline} links={profile.links} />
 
           <p
             className="rise-in mt-6 flex items-center gap-3 text-lg font-medium text-muted sm:text-xl"

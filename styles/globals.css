@@ -12,7 +12,8 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
     --paper: 10 10 10;
     --ink: 244 244 245;
     --muted: 161 161 170;
@@ -21,9 +22,26 @@
   }
 }
 
+/* Set by the DARK / DAY easter eggs; overrides the system setting for this visit. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: 10 10 10;
+  --ink: 244 244 245;
+  --muted: 161 161 170;
+  --line: 39 39 42;
+  --accent: 255 112 51;
+}
+
 @layer base {
   html {
     @apply bg-paper font-sans text-ink antialiased;
+    transition:
+      background-color 0.5s ease,
+      color 0.5s ease;
   }
 
   ::selection {
@@ -147,7 +165,137 @@
   color: rgb(var(--accent) / 0.13);
 }
 
+/* ── Easter eggs ── */
+.letter > .pop {
+  animation: letter-pop 0.55s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes letter-pop {
+  0% {
+    transform: none;
+  }
+  35% {
+    transform: translateY(-0.28em) rotate(-8deg) scale(1.08);
+    color: rgb(var(--accent));
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.letter > .wave {
+  animation: letter-wave 0.9s ease-in-out both;
+}
+
+@keyframes letter-wave {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-0.35em) rotate(-10deg);
+    color: rgb(var(--accent));
+  }
+  60% {
+    transform: translateY(0.04em) rotate(4deg);
+  }
+}
+
+.seq-in {
+  animation: rise-in 0.25s ease-out both;
+}
+
+.toast-in {
+  animation: toast-in 0.35s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.terminal-in {
+  animation: toast-in 0.3s ease-out both;
+}
+
+.burst-piece {
+  position: absolute;
+  top: -8vh;
+  display: block;
+  border-radius: 2px;
+  line-height: 1;
+  animation: burst-fall linear forwards;
+}
+
+@keyframes burst-fall {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0);
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(var(--drift), 118vh, 0) rotate(var(--spin));
+    opacity: 0;
+  }
+}
+
+/* RFID: a scanner beam sweeps down the page. */
+.scan-beam {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 50;
+  height: 90px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgb(var(--accent) / 0.18) 85%, rgb(var(--accent)) 100%);
+  box-shadow: 0 2px 18px 2px rgb(var(--accent) / 0.6);
+  animation: scan 1.1s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+
+@keyframes scan {
+  from {
+    transform: translateY(-90px);
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+/* HAI: the email link lights up. */
+.egg-glow {
+  animation: egg-glow 1s ease-in-out 3;
+  border-radius: 0.75rem;
+}
+
+@keyframes egg-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(var(--accent) / 0);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(var(--accent) / 0.25);
+    color: rgb(var(--accent));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .letter > .pop,
+  .letter > .wave,
+  .burst-piece,
+  .scan-beam,
   .letter,
   .rise-in,
   .kinetic-stage,
